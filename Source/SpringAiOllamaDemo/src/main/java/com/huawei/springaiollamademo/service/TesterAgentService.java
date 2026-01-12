@@ -1,4 +1,4 @@
-package com.example.demo.service;
+package com.huawei.springaiollamademo.service;
 
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;

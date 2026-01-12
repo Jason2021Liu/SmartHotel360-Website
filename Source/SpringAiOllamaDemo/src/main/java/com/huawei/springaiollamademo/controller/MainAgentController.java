@@ -1,7 +1,8 @@
-package com.example.demo.controller;
+package com.huawei.springaiollamademo.controller;
 
-import com.example.demo.service.CoderAgentService;
-import com.example.demo.service.TesterAgentService;
+import com.huawei.springaiollamademo.service.CoderAgentService;
+import com.huawei.springaiollamademo.service.TesterAgentService;
+import lombok.RequiredArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.HashMap;
@@ -9,15 +10,11 @@ import java.util.Map;
 
 @RestController
 @RequestMapping("/api/agent")
+@RequiredArgsConstructor
 public class MainAgentController {
 
     private final CoderAgentService coderAgent;
     private final TesterAgentService testerAgent;
-
-    public MainAgentController(CoderAgentService coderAgent, TesterAgentService testerAgent) {
-        this.coderAgent = coderAgent;
-        this.testerAgent = testerAgent;
-    }
 
     @PostMapping("/generate")
     public Map<String, String> generateAndTest(@RequestBody String requirement) {
